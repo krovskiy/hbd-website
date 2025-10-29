@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>birthday</title>
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+<a href="https://kafeshka.cc/"class="main-page-button"><- return back to the main page -></a>
+<div class="container">
+<header>
+    <div class="image-container">
+        <div class="image-stack">
+            <div class="image-bottom">
+                <img src="./assets/img/dima.jpg" alt="Bottom image">
+            </div>
+            <div class="image-top">
+                <img src="./assets/img/bd.png" alt="Top image">
+            </div>
+        </div>
+    </div>
+    <h1>dima's birthday</h1>
+    <div class="box" style="padding: 2px 20px;">
+            <h3>19 years, 19 words, 19 ways to say happy birthday :)</h3>
+    </div>
+    <div class="meta"></div>
+    
+
+</header>
+<div class="box">
+    <div id="timer" class="countdown" aria-live="polite" style="display:none;"></div>   
+    <form id="form" onsubmit="return false;">
+    <input id="text" type="text" placeholder="say something to dima"/>
+    <input id="name" type="text" placeholder="enter your name"/>
+    <button id="send">send</button>
+    </form>
+    <div id="info">Words: <span id="count">0</span> / 19 | You are now <span id="status">connected</span></div>
+    <div id="error" class="error" aria-live="assertive"></div>
+</div>
+<div class="box">
+    <div id="messages" aria-live="polite"></div>
+</div>
+</div>
+<script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+<script src="assets/js/client.js"></script>
+</body>
+</html>

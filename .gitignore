@@ -1,0 +1,12 @@
+node_modules/
+*.db
+*.log
+.env
+data/
+apple-touch-icon.png
+favicon-96x96.png
+favicon.ico
+favicon.svg
+web-app-manifest-192x192.png
+web-app-manifest-512x512.png
+site.webmanifest
