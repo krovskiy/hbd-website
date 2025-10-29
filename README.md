@@ -27,7 +27,7 @@ running locally
    npm install
 
 2. run the server (default port 3000):
-   npm start
+   node server.js
 
 3. open the page in your browser:
    http://localhost:3000/hbd-webpage/
@@ -56,14 +56,6 @@ minimal nginx location snippet (put inside your existing (kafeshka.cc) server bl
 
 note about websockets: nginx must preserve the upgrade headers (see `proxy_set_header Upgrade` and `Connection "upgrade"` above). socket.io uses the configured path `/hbd-webpage/socket.io` so the proxy should forward requests for that path to the node backend.
 
-process manager (pm2)
--
-for a stable production run, start the app with pm2:
-
-	pm2 start ecosystem.config.json
-
-this keeps the process alive and restarts on crashes or reboots.
-
 security and privacy notes
 -
 - messages are stored in sqlite with no automatic purging; remove the db file if you want a fresh start.
@@ -75,13 +67,5 @@ where things live in this repo
 - `server.js` — express + socket.io server logic
 - `index.html`, `assets/` — frontend and client-side socket.io code
 - `messages.db` (or `/data/messages.db`) — sqlite persistence
-- `Dockerfile`, `ecosystem.config.json` — deployment helpers
-
-want to push live?
--
-1. copy the project to the server (e.g. `/var/www/kafeshka.cc/hbd-webpage`).
-2. install deps and start with pm2 (see above).
-3. add nginx proxy location for `/hbd-webpage/` and reload nginx.
-4. optionally add your new hostname to certbot for a certificate or reuse the existing `kafeshka.cc` cert if hosting under the same domain.
 
 enjoy 
